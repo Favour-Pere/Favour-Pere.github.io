@@ -675,6 +675,54 @@ button {
   }
 }
 
+/* With a photo: photo + text side by side, track cards below on tablet;
+   three columns on wide screens. */
+@media (min-width: 720px) {
+  .about-grid.has-photo {
+    grid-template-columns: minmax(200px, 260px) 1fr;
+  }
+
+  .about-grid.has-photo .tracks {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .about-grid.has-photo {
+    grid-template-columns: 240px 1.3fr 1fr;
+    gap: 48px;
+  }
+
+  .about-grid.has-photo .tracks {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+  }
+}
+
+.portrait {
+  margin: 0;
+  max-width: 280px;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #111;
+  box-shadow: var(--shadow);
+}
+
+.portrait figcaption {
+  margin-top: 10px;
+  color: var(--ink-3);
+  font-size: 0.78rem;
+}
+
 .prose p {
   color: var(--ink-2);
   font-size: 1.05rem;
@@ -722,6 +770,12 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
+}
+
+@media (min-width: 560px) and (max-width: 1023px) {
+  .pipeline-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .pipeline-steps li {

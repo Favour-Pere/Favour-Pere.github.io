@@ -56,6 +56,13 @@ availability_text: Open to data analyst roles & collaborations
 # automatically on the next deploy. Until the file exists, it stays hidden.
 cv: /assets/cv.pdf
 
+# Your photo (shown in the About section) and the image used when the site
+# is shared on LinkedIn, X or WhatsApp. Replace the files to update them.
+# Like the CV, each one only shows up if the file exists.
+photo: /assets/photo.jpg
+photo_alt: Portrait of Robert-Wilson Peremobowei smiling with arms crossed, wearing a black T-shirt
+og_image: /assets/og-image.jpg
+
 email: peremoboweirobert@gmail.com
 
 links:

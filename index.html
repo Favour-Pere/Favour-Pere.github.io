@@ -10,7 +10,13 @@ layout: null
 {%- assign planned = projects | where: "status", "planned" -%}
 {%- assign lab_count = in_progress.size | plus: planned.size -%}
 {%- assign has_cv = false -%}
-{%- for f in site.static_files -%}{%- if f.path == p.cv -%}{%- assign has_cv = true -%}{%- endif -%}{%- endfor -%}
+{%- assign has_photo = false -%}
+{%- assign has_og = false -%}
+{%- for f in site.static_files -%}
+  {%- if f.path == p.cv -%}{%- assign has_cv = true -%}{%- endif -%}
+  {%- if f.path == p.photo -%}{%- assign has_photo = true -%}{%- endif -%}
+  {%- if f.path == p.og_image -%}{%- assign has_og = true -%}{%- endif -%}
+{%- endfor -%}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -27,8 +33,17 @@ layout: null
     <meta property="og:url" content="{{ site.url }}/" />
     <meta property="og:title" content="{{ p.name }} | {{ p.role }}" />
     <meta property="og:description" content="{{ p.headline }} {{ p.intro }}" />
+    {%- if has_og %}
+    <meta property="og:image" content="{{ site.url }}{{ p.og_image }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ p.photo_alt }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="{{ site.url }}{{ p.og_image }}" />
+    {%- else %}
     <meta property="og:image" content="https://github.com/Favour-Pere.png" />
     <meta name="twitter:card" content="summary" />
+    {%- endif %}
     <meta name="twitter:site" content="@PeremoboweiR" />
     <meta name="twitter:title" content="{{ p.name }} | {{ p.role }}" />
     <meta name="twitter:description" content="{{ p.headline }} {{ p.intro }}" />
@@ -171,7 +186,13 @@ layout: null
             <h2>A data person with a builder's background</h2>
           </header>
 
-          <div class="about-grid">
+          <div class="about-grid{% if has_photo %} has-photo{% endif %}">
+            {%- if has_photo %}
+            <figure class="portrait">
+              <img src="{{ p.photo }}" alt="{{ p.photo_alt }}" width="720" height="900" loading="lazy" decoding="async" />
+              <figcaption class="mono">{{ p.name }} · {{ p.location }}</figcaption>
+            </figure>
+            {%- endif %}
             <div class="prose">
               {%- for para in p.about %}
               <p>{{ para }}</p>

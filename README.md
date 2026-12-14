@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/photo.jpg" alt="Robert-Wilson Peremobowei" width="180"></p>
+
 <h1 align="center">Robert-Wilson Peremobowei</h1>
 <p align="center"><b>Data Analyst</b> · Data Analysis · Data Science · Data Engineering<br>Bayelsa, Nigeria 🇳🇬</p>
 

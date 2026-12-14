@@ -1,0 +1,9 @@
+# Full-size original photos: keep them out of the repo. Put web-sized
+# copies in assets/ instead (see README: "How I update it").
+/IMG_*
+/*.JPG
+/*.HEIC
+
+# Jekyll local build output
+_site/
+.jekyll-cache/
