@@ -1,0 +1,69 @@
+# ------------------------------------------------------------------
+# TOOLKIT
+#   level: using    -> I use this in projects today
+#   level: learning -> I'm actively learning it (usually via a project)
+# When a project teaches you a tool, change it from learning to using.
+# Tip: wrap a name in quotes if it contains a comma or a colon.
+# ------------------------------------------------------------------
+
+groups:
+  - group: Analysis & BI
+    track: analysis
+    items:
+      - name: "Excel (XLOOKUP, PivotTables, conditional formatting)"
+        level: using
+      - name: Power BI
+        level: using
+      - name: SQL
+        level: using
+      - name: Power Query
+        level: learning
+      - name: DAX
+        level: learning
+
+  - group: Python & Data Science
+    track: science
+    items:
+      - name: Python
+        level: using
+      - name: pandas
+        level: using
+      - name: NumPy
+        level: using
+      - name: Matplotlib & Seaborn
+        level: using
+      - name: scikit-learn
+        level: using
+      - name: Statistics for modelling
+        level: learning
+      - name: Model explainability (SHAP)
+        level: learning
+
+  - group: Data Engineering
+    track: engineering
+    items:
+      - name: PostgreSQL
+        level: learning
+      - name: ETL pipelines
+        level: learning
+      - name: dbt
+        level: learning
+      - name: DuckDB
+        level: learning
+
+  - group: Workflow
+    track: workflow
+    items:
+      - name: Git & GitHub
+        level: using
+      - name: Jupyter
+        level: using
+      - name: VS Code
+        level: using
+      - name: GitHub Actions
+        level: learning
+
+# Shown as one muted line under the toolkit: background that helps, not the focus.
+software_background: >-
+  Earlier software work in Java, C# / .NET, Flutter / Dart and Flask APIs,
+  which helps whenever a data product needs to ship.

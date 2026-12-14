@@ -1,0 +1,25 @@
+# ------------------------------------------------------------------
+# WRITING: newest first. Add each new article at the top.
+#   platform: Medium | Substack | LinkedIn | ...
+# ------------------------------------------------------------------
+
+articles:
+  - title: "Beyond the Spreadsheet: Why I'm Building My Future at the Intersection of Data and Flutter"
+    date: Jan 2026
+    platform: Medium
+    url: https://medium.com/@peremoboweirobert/beyond-the-spreadsheet-why-im-building-my-future-at-the-intersection-of-data-and-flutter-41a423ffcf99
+    summary: Why I'm moving from spreadsheets to building real data products.
+
+  - title: Fixing GPG key error
+    date: Feb 2025
+    platform: Medium
+    url: https://medium.com/@peremoboweirobert/fixing-gpg-key-error-f1429fad6f15
+    summary: A short, practical fix for a common developer setup problem.
+
+platforms:
+  - name: Medium
+    url: https://medium.com/@peremoboweirobert
+    text: Longer write-ups of projects and what I learned building them.
+  - name: Substack
+    url: https://substack.com/@favourperemobowei
+    text: A newsletter on learning data in public, with notes from each project.

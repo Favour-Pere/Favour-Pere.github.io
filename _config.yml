@@ -1,0 +1,19 @@
+# Site settings for GitHub Pages (Jekyll).
+# Content lives in _data/*.yml. You rarely need to touch this file.
+
+title: Robert-Wilson Peremobowei
+description: Data Analyst working across data analysis, data science and data engineering.
+url: "https://favour-pere.github.io"
+baseurl: ""
+
+# Generates /sitemap.xml so search engines find the site.
+plugins:
+  - jekyll-sitemap
+
+# Files that belong to the repository but should not be published.
+exclude:
+  - README.md
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

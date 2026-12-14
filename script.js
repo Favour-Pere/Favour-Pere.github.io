@@ -1,282 +1,156 @@
-// ========================================
-// Portfolio JavaScript
-// ========================================
+// Portfolio interactions. Content lives in _data/*.yml; this file only
+// adds behaviour: theme toggle, mobile menu, project filters, active nav
+// highlighting, copy-email and gentle reveal animations.
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Initialize all components
-  initNavbar();
-  initMobileMenu();
-  initSmoothScroll();
-  initContactForm();
-  initScrollToTop();
-  initCurrentYear();
-  initScrollAnimations();
-});
+(function () {
+  "use strict";
 
-// ========================================
-// Navbar Scroll Effect
-// ========================================
-function initNavbar() {
-  const navbar = document.getElementById("navbar");
+  const root = document.documentElement;
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  function handleScroll() {
-    if (window.scrollY > 50) {
-      navbar.classList.add("scrolled");
-    } else {
-      navbar.classList.remove("scrolled");
-    }
+  // ---------- Theme ----------
+  function currentTheme() {
+    const set = root.getAttribute("data-theme");
+    if (set) return set;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
-  window.addEventListener("scroll", handleScroll);
-  handleScroll(); // Check initial state
-}
-
-// ========================================
-// Mobile Menu
-// ========================================
-function initMobileMenu() {
-  const menuBtn = document.getElementById("mobile-menu-btn");
-  const navMobile = document.getElementById("nav-mobile");
-  const mobileLinks = navMobile.querySelectorAll(".nav-link-mobile");
-
-  menuBtn.addEventListener("click", function () {
-    const isOpen = menuBtn.classList.toggle("active");
-    navMobile.classList.toggle("active");
-    menuBtn.setAttribute("aria-expanded", isOpen);
-  });
-
-  // Close menu when clicking a link
-  mobileLinks.forEach((link) => {
-    link.addEventListener("click", function () {
-      menuBtn.classList.remove("active");
-      navMobile.classList.remove("active");
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener("click", function (e) {
-    if (!menuBtn.contains(e.target) && !navMobile.contains(e.target)) {
-      menuBtn.classList.remove("active");
-      navMobile.classList.remove("active");
-      menuBtn.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-// ========================================
-// Smooth Scroll
-// ========================================
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      const targetId = this.getAttribute("href");
-
-      if (targetId === "#") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
+  const themeBtn = $("#theme-toggle");
+  if (themeBtn) {
+    const label = () =>
+      themeBtn.setAttribute(
+        "aria-label",
+        currentTheme() === "dark" ? "Switch to light theme" : "Switch to dark theme"
+      );
+    label();
+    themeBtn.addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {
+        /* storage blocked: theme still switches for this visit */
       }
+      label();
+    });
+  }
 
-      const target = document.querySelector(targetId);
-      if (target) {
-        const navbarHeight = 80;
-        const targetPosition =
-          target.getBoundingClientRect().top +
-          window.pageYOffset -
-          navbarHeight;
+  // ---------- Top bar border on scroll ----------
+  const topbar = $("#topbar");
+  const onScroll = () => topbar && topbar.classList.toggle("scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-        window.scrollTo({
-          top: targetPosition,
-          behavior: "smooth",
-        });
+  // ---------- Mobile menu ----------
+  const menuBtn = $("#menu-btn");
+  const nav = $("#nav");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+    $$("a", nav).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("open")) {
+        setMenu(false);
+        menuBtn.focus();
       }
     });
-  });
-}
-
-// ========================================
-// Contact Form (mailto)
-// ========================================
-function initContactForm() {
-  const form = document.getElementById("contact-form");
-
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const subject = document.getElementById("subject").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    // Validate
-    if (!name || !email || !subject || !message) {
-      showNotification("Please fill in all fields", "error");
-      return;
-    }
-
-    // Create mailto link
-    const mailtoSubject = encodeURIComponent(subject);
-    const mailtoBody = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-    );
-    const mailtoLink = `mailto:peremoboweirobert@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-    // Open email client
-    globalThis.location.href = mailtoLink;
-
-    // Show success message
-    showNotification("Opening your email client...", "success");
-
-    // Reset form
-    form.reset();
-  });
-}
-
-// ========================================
-// Notification System
-// ========================================
-function showNotification(message, type = "info") {
-  // Remove existing notification
-  const existing = document.querySelector(".notification");
-  if (existing) existing.remove();
-
-  // Create notification
-  const notification = document.createElement("div");
-  notification.className = `notification notification-${type}`;
-  notification.innerHTML = `
-    <span>${message}</span>
-    <button class="notification-close" aria-label="Close notification">&times;</button>
-  `;
-
-  // Add styles
-  notification.style.cssText = `
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    padding: 16px 24px;
-    background: ${
-      type === "success" ? "#22C55E" : type === "error" ? "#EF4444" : "#60A5FA"
-    };
-    color: white;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    z-index: 9999;
-    animation: slideIn 0.3s ease-out;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  `;
-
-  document.body.appendChild(notification);
-
-  // Close button
-  notification
-    .querySelector(".notification-close")
-    .addEventListener("click", () => {
-      notification.remove();
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+        setMenu(false);
+      }
     });
-
-  // Auto remove
-  setTimeout(() => {
-    if (notification.parentNode) {
-      notification.style.animation = "slideOut 0.3s ease-out";
-      setTimeout(() => notification.remove(), 300);
-    }
-  }, 5000);
-}
-
-// Add notification animations
-const style = document.createElement("style");
-style.textContent = `
-  @keyframes slideIn {
-    from {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-  @keyframes slideOut {
-    from {
-      transform: translateX(0);
-      opacity: 1;
-    }
-    to {
-      transform: translateX(100%);
-      opacity: 0;
-    }
-  }
-  .notification-close {
-    background: none;
-    border: none;
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
-    padding: 0;
-    line-height: 1;
-  }
-`;
-document.head.appendChild(style);
-
-// ========================================
-// Scroll to Top
-// ========================================
-function initScrollToTop() {
-  const scrollTopBtn = document.getElementById("scroll-top-btn");
-
-  scrollTopBtn.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-// ========================================
-// Current Year
-// ========================================
-function initCurrentYear() {
-  const yearElement = document.getElementById("current-year");
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-}
-
-// ========================================
-// Scroll Animations (Intersection Observer)
-// ========================================
-function initScrollAnimations() {
-  // Check for reduced motion preference
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return;
   }
 
-  const animatedElements = document.querySelectorAll(
-    ".section-header, .highlight-card, .skill-category, .project-card, .writing-card, .github-stat-card, .case-study-section"
-  );
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
-          observer.unobserve(entry.target);
-        }
+  // ---------- Project filters ----------
+  const chips = $$(".filters .chip");
+  const groups = $$("[data-group]");
+  function applyFilter(filter) {
+    chips.forEach((c) => {
+      const on = c.dataset.filter === filter;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-pressed", String(on));
+    });
+    groups.forEach((g) => {
+      const cards = $$(".project", g);
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = filter === "all" || card.dataset.track === filter;
+        card.classList.toggle("is-hidden", !show);
+        if (show) visible++;
       });
-    },
-    {
-      threshold: 0.1,
-      rootMargin: "0px 0px -50px 0px",
-    }
-  );
+      const count = $(".count", g);
+      if (count) count.textContent = visible;
+      const empty = $(".empty", g);
+      if (empty) empty.hidden = visible > 0;
+    });
+  }
+  chips.forEach((c) => c.addEventListener("click", () => applyFilter(c.dataset.filter)));
+  if (chips.length) applyFilter("all");
 
-  animatedElements.forEach((el, index) => {
-    el.style.opacity = "0";
-    el.style.transform = "translateY(30px)";
-    el.style.transition = `opacity 0.6s ease ${
-      index * 0.1
-    }s, transform 0.6s ease ${index * 0.1}s`;
-    observer.observe(el);
-  });
-}
+  // ---------- Active nav link ----------
+  const navLinks = $$(".nav a");
+  const sections = navLinks
+    .map((a) => document.getElementById(a.getAttribute("href").slice(1)))
+    .filter(Boolean);
+  if ("IntersectionObserver" in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((a) =>
+            a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id)
+          );
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  // ---------- Copy email ----------
+  const toast = $("#toast");
+  let toastTimer;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+  const copyBtn = $("#copy-email");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast("Email copied to clipboard");
+      } catch (e) {
+        showToast(email);
+      }
+    });
+  }
+
+  // ---------- Reveal on scroll ----------
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealables = $$(".section-head, .track-card, .pipeline, .project, .toolkit-col, .timeline li, .articles li, .platform");
+  if (!reduced && "IntersectionObserver" in window) {
+    revealables.forEach((el) => el.classList.add("reveal"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -40px 0px", threshold: 0.05 }
+    );
+    revealables.forEach((el) => io.observe(el));
+  }
+})();

@@ -1,0 +1,76 @@
+# ------------------------------------------------------------------
+# Who you are. Used by the website hero, about section, contact
+# section and by the README generator (scripts/build_readme.py).
+# ------------------------------------------------------------------
+
+name: Robert-Wilson Peremobowei
+short_name: Robert-Wilson
+initials: RWP
+role: Data Analyst
+location: Bayelsa, Nigeria
+
+# Big line at the top of the site.
+headline: I turn raw data into decisions.
+
+# One or two sentences under the headline.
+intro: >-
+  I'm a data analyst growing into data science and data engineering.
+  I learn by building real projects end to end and documenting every
+  step in public.
+
+# Shown as the three focus areas everywhere on the site.
+tracks:
+  - id: analysis
+    name: Data Analysis
+    blurb: Cleaning, exploring and explaining data with Excel, SQL, Python and Power BI.
+  - id: science
+    name: Data Science
+    blurb: Building and evaluating predictive models, and explaining what they mean.
+  - id: engineering
+    name: Data Engineering
+    blurb: Moving data reliably with pipelines, warehouses and automated checks.
+
+# About section paragraphs.
+about:
+  - >-
+    I started out writing software in Python, Java and C#. Along the way I
+    kept noticing that the most interesting part of every project was the
+    data: what it says, where it breaks, and what decision it should drive.
+    Today data is my full-time focus.
+  - >-
+    I work across the whole data lifecycle. I ask the business question,
+    collect and clean the data, analyse it, model it when that helps, and
+    present the answer so people can act on it. My software background means
+    I'm comfortable automating the boring parts.
+  - >-
+    I learn in public. Every project on this site lists what I set out to
+    learn, and I write about the process on Medium and Substack.
+
+mantra: Consistency over Intensity
+
+# Set to false to hide the "Open to opportunities" badge.
+available: true
+availability_text: Open to data analyst roles & collaborations
+
+# Your CV. Put the PDF at this path and the "Download CV" button appears
+# automatically on the next deploy. Until the file exists, it stays hidden.
+cv: /assets/cv.pdf
+
+email: peremoboweirobert@gmail.com
+
+links:
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/peremobowei-robert/
+    handle: peremobowei-robert
+  - name: GitHub
+    url: https://github.com/Favour-Pere
+    handle: Favour-Pere
+  - name: Medium
+    url: https://medium.com/@peremoboweirobert
+    handle: "@peremoboweirobert"
+  - name: Substack
+    url: https://substack.com/@favourperemobowei
+    handle: "@favourperemobowei"
+  - name: X
+    url: https://x.com/PeremoboweiR
+    handle: "@PeremoboweiR"

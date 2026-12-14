@@ -1,0 +1,40 @@
+# ------------------------------------------------------------------
+# JOURNEY: newest first. Add a new entry at the top when something
+# meaningful happens (a project shipped, a certificate, a new role).
+# kind: data | software | writing | milestone
+# ------------------------------------------------------------------
+
+- when: 2027
+  kind: milestone
+  title: Building across analysis, science & engineering
+  text: >-
+    Working through a public roadmap of projects, one track at a time.
+    Each one has a GitHub repo and a write-up.
+
+- when: 2026
+  kind: data
+  title: All in on data
+  text: >-
+    Made data my full-time focus: Excel modelling, Power BI dashboards and
+    Python analysis. Started writing about the switch on Medium.
+
+- when: May 2025
+  kind: data
+  title: First machine-learning project
+  text: >-
+    Built a heart disease prediction model with scikit-learn and served it
+    through a Flask API. This was the project that pulled me towards data.
+
+- when: 2024 – 2025
+  kind: software
+  title: Software projects
+  text: >-
+    Built applications in Java (JavaFX), C# / .NET and Flutter, and worked
+    through Wells Fargo's software engineering job simulation on Forage.
+
+- when: 2022
+  kind: software
+  title: Started coding
+  text: >-
+    Learned Python fundamentals through the Zuri training programme with
+    small problem-solving projects.

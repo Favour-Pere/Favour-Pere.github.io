@@ -1,0 +1,180 @@
+# ------------------------------------------------------------------
+# PROJECTS: the heart of the portfolio.
+#
+# Every project moves through three statuses:
+#
+#   planned      -> shows in "In the lab" with a target date
+#   in-progress  -> shows in "In the lab" with a progress bar
+#   completed    -> moves to "Shipped" with repo / demo links
+#
+# HOW TO UPDATE
+#   Start a project:  set status: in-progress and fill in `started`.
+#                     Create the GitHub repo and put its URL in `repo`.
+#   Make progress:    flip a learning goal's `done:` to true.
+#                     The progress bar is calculated from these.
+#   Finish it:        set status: completed, fill in `completed`,
+#                     `outcome` and (optionally) `demo`.
+#   New idea:         copy the TEMPLATE at the bottom of this file.
+#
+# Fields
+#   track:  analysis | science | engineering
+#   target / started / completed:  free text, e.g. "Mar 2027"
+#   repo / demo / article:  full URLs, or leave empty ("")
+# ------------------------------------------------------------------
+
+- title: Heart Disease Risk Prediction
+  track: science
+  status: completed
+  completed: May 2025
+  summary: >-
+    A Random Forest classifier that predicts heart disease from 11 clinical
+    measurements (age, cholesterol, max heart rate, ECG results and more),
+    served as a Flask API with a /predict endpoint.
+  outcome: >-
+    Trained and evaluated the model with a held-out test set and a full
+    classification report, saved it with joblib, and exposed it through a
+    JSON API so any app can request a prediction.
+  tools: [Python, pandas, scikit-learn, Flask, joblib]
+  goals:
+    - text: Encode categorical clinical features for a model
+      done: true
+    - text: Train, test and compare classifiers
+      done: true
+    - text: Serve a trained model behind an API
+      done: true
+  next: >-
+    Version 2: wrap the encoding in a scikit-learn Pipeline so the API
+    accepts raw values, and add an EDA notebook explaining the drivers.
+  repo: https://github.com/Favour-Pere/ML-BackEnd
+  demo: ""
+  article: ""
+
+- title: Retail Sales Performance Dashboard
+  track: analysis
+  status: planned
+  target: Feb 2027
+  summary: >-
+    An interactive Power BI report for a retail business: revenue trends,
+    best and worst products, regional performance and month-over-month
+    growth, built from messy raw sales exports.
+  question: Which products, regions and months drive revenue, and where is it leaking?
+  tools: [Excel, Power Query, Power BI, DAX]
+  goals:
+    - text: Clean and reshape raw exports with Power Query
+      done: false
+    - text: Design a star-schema data model
+      done: false
+    - text: Write DAX measures with time intelligence (YoY, MoM)
+      done: false
+    - text: Design a dashboard that tells one clear story
+      done: false
+  repo: ""
+  demo: ""
+  article: ""
+
+- title: Nigerian Food Prices & Inflation, Explored
+  track: analysis
+  status: planned
+  target: Mar 2027
+  summary: >-
+    Exploratory analysis of public food price and inflation data for Nigeria:
+    how staple prices moved, which states were hit hardest, and how they
+    track headline inflation.
+  question: How have staple food prices changed across Nigeria, and who felt it most?
+  tools: [Python, pandas, Seaborn, Jupyter]
+  goals:
+    - text: Find, download and document public datasets
+      done: false
+    - text: Clean messy real-world data (missing values, units, dates)
+      done: false
+    - text: Time-series exploration and visual storytelling
+      done: false
+    - text: Publish the findings as a Medium article
+      done: false
+  repo: ""
+  demo: ""
+  article: ""
+
+- title: Daily Exchange-Rate ETL Pipeline
+  track: engineering
+  status: planned
+  target: Apr 2027
+  summary: >-
+    A scheduled pipeline that pulls daily exchange rates from a public API,
+    validates them, loads them into a SQL database and keeps a clean history
+    ready for analysis.
+  question: Can I keep a trustworthy, always-fresh dataset without touching it?
+  tools: [Python, SQL, PostgreSQL, GitHub Actions]
+  goals:
+    - text: Extract data from a REST API
+      done: false
+    - text: Incremental loads that never duplicate rows
+      done: false
+    - text: Schedule runs with GitHub Actions
+      done: false
+    - text: Data-quality checks and failure alerts
+      done: false
+  repo: ""
+  demo: ""
+  article: ""
+
+- title: Customer Churn Prediction
+  track: science
+  status: planned
+  target: May 2027
+  summary: >-
+    A model that flags customers likely to leave, with an explanation of
+    why, so a business can act before they go.
+  question: Which customers are about to churn, and what is pushing them away?
+  tools: [Python, scikit-learn, SHAP, Jupyter]
+  goals:
+    - text: Feature engineering from customer behaviour
+      done: false
+    - text: Handle imbalanced classes properly
+      done: false
+    - text: Cross-validation and honest model evaluation
+      done: false
+    - text: Explain predictions to non-technical people
+      done: false
+  repo: ""
+  demo: ""
+  article: ""
+
+- title: Mini Analytics Warehouse with dbt
+  track: engineering
+  status: planned
+  target: Jul 2027
+  summary: >-
+    A small, modern analytics warehouse: raw data loaded into DuckDB, then
+    modelled into clean fact and dimension tables with dbt, complete with
+    tests and documentation.
+  question: How do analytics teams turn raw tables into a model everyone trusts?
+  tools: [SQL, dbt, DuckDB]
+  goals:
+    - text: Dimensional modelling (facts and dimensions)
+      done: false
+    - text: Build models with dbt
+      done: false
+    - text: Data tests and generated documentation
+      done: false
+  repo: ""
+  demo: ""
+  article: ""
+
+# ------------------------------------------------------------------
+# TEMPLATE: copy everything below (without the leading "# ")
+# ------------------------------------------------------------------
+# - title: Project name
+#   track: analysis
+#   status: planned
+#   target: Mon YYYY
+#   summary: >-
+#     What it is, in two sentences.
+#   question: The question this project answers.
+#   tools: [Python, SQL]
+#   goals:
+#     - text: Something I want to learn
+#       done: false
+#   repo: ""
+#   demo: ""
+#   article: ""
